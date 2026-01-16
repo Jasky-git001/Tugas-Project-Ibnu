@@ -2,6 +2,9 @@
 
 Welcome to the Software Engineering Shortcourse! This is your starter project that you'll build upon over the next 5 days.
 
+### Git Clone
+git clone https://github.com/Jasky-git001/Tugas-Project-Ibnu.git
+
 ## Quick Start
 
 1. **Install dependencies:**
