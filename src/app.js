@@ -35,6 +35,9 @@ function initializeApp() {
         
         // Setup authentication event listeners
         setupAuthEventListeners();
+
+        // Setup category filter event listeners
+        setupCategoryEventListeners();
         
         // Create demo user jika belum ada
         createDemoUserIfNeeded();
@@ -54,12 +57,12 @@ function initializeApp() {
  * Setup authentication event listeners
  */
 function setupAuthEventListeners() {
-
     // Clear All Tasks button
     const clearAllTasksBtn = document.getElementById('clearAllTasks');
     if (clearAllTasksBtn) {
         clearAllTasksBtn.addEventListener('click', handleClearAllTasks);
     }
+    
     // Login button
     const loginBtn = document.getElementById('loginBtn');
     if (loginBtn) {
@@ -122,6 +125,17 @@ function setupAuthEventListeners() {
     if (refreshTasks) {
         refreshTasks.addEventListener('click', () => app.taskView.refresh());
     }
+}
+
+/**
+ * Setup category event listeners
+ */
+function setupCategoryEventListeners() {
+    // Category filter buttons
+    const categoryButtons = document.querySelectorAll('.category-btn');
+    categoryButtons.forEach(btn => {
+        btn.addEventListener('click', handleCategoryFilter);
+    });
 }
 
 /**
@@ -253,6 +267,51 @@ function handleRegister(event) {
 }
 
 /**
+ * Handle category filter changes
+ */
+function handleCategoryFilter(event) {
+    const category = event.target.dataset.category;
+    
+    // Update active category button
+    document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    // Clear other filters
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // Jika "All Tasks" dipilih, refresh semua
+    if (category === 'all') {
+        app.taskView.refresh();
+        return;
+    }
+    
+    // Gunakan taskController untuk filter berdasarkan kategori
+    const response = app.taskController.getTasksByCategory(category);
+    
+    if (response.success) {
+        if (response.data.length === 0) {
+            const container = document.getElementById('taskList');
+            if (container) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <p>No tasks found in ${response.categoryDisplayName} category</p>
+                        <small>Create your first task using the form above</small>
+                    </div>
+                `;
+            }
+        } else {
+            app.taskView.renderTasks(response.data, `Tasks in ${response.categoryDisplayName}`);
+        }
+    } else {
+        showMessage(response.error, 'error');
+    }
+}
+
+/**
  * Show login section
  */
 function showLoginSection() {
@@ -336,8 +395,6 @@ function showOverdueTasks() {
             showMessage('Tidak ada task yang overdue', 'info');
         } else {
             showMessage(`Ditemukan ${response.count} task yang overdue`, 'warning');
-            // Filter view untuk menampilkan overdue tasks
-            // Implementasi ini bisa diperbaiki dengan menambah filter khusus
         }
     } else {
         showMessage(response.error, 'error');

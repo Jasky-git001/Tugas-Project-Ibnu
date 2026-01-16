@@ -12,7 +12,7 @@
         <header class="app-header">
             <div class="header-content">
                 <h1>Task Management System</h1>
-                <p class="subtitle">Telah Selesai</p>
+                <p class="subtitle">Day 2: Requirements & Design Patterns</p>
                 
                 <div class="user-section">
                     <div id="loginSection" class="login-section">
@@ -64,10 +64,11 @@
                             <label for="taskCategory">Kategori</label>
                             <select id="taskCategory" name="category">
                                 <option value="personal">Personal</option>
-                                <option value="work">Work</option>
-                                <option value="study">Study</option>
-                                <option value="health">Health</option>
-                                <option value="finance">Finance</option>
+                                <option value="work">Work & Business</option>
+                                <option value="study">Study & Learning</option>
+                                <option value="health">Health & Fitness</option>
+                                <option value="finance">Finance & Money</option>
+                                <option value="shopping">Shopping</option>
                                 <option value="other">Other</option>
                             </select>
                         </div>
@@ -159,15 +160,22 @@
                                 <button class="filter-btn" data-filter="low">Low</button>
                             </div>
                         </div>
-                        
-                        <div class="filter-group">
-                            <h4>Kategori</h4>
-                            <div class="filter-buttons">
-                                <button class="filter-btn" data-filter="work">Work</button>
-                                <button class="filter-btn" data-filter="personal">Personal</button>
-                                <button class="filter-btn" data-filter="study">Study</button>
-                                <button class="filter-btn" data-filter="health">Health</button>
-                            </div>
+                    </div>
+                </div>
+
+               <!-- Category Filter Section -->
+                <div class="filter-section">
+                    <h4>Filter by Category</h4>
+                    <div class="category-filters">
+                        <div class="category-buttons">
+                            <button class="category-btn" data-category="all">All Tasks</button>
+                            <button class="category-btn" data-category="personal">Personal</button>
+                            <button class="category-btn" data-category="work">Work</button>
+                            <button class="category-btn" data-category="study">Study</button>
+                            <button class="category-btn" data-category="health">Health</button>
+                            <button class="category-btn" data-category="finance">Finance</button>
+                            <button class="category-btn" data-category="shopping">Shopping</button>
+                            <button class="category-btn" data-category="other">Other</button>
                         </div>
                     </div>
                 </div>
@@ -224,18 +232,16 @@
     </div>
 
     <!-- Load JavaScript modules dalam urutan yang benar -->
-<script src="src/models/User.js"></script>
-<script src="src/models/Task.js"></script>
-<script src="src/models/EnhancedTask.js"></script>
-<script src="src/utils/StorageManager.js"></script>
-<script src="src/utils/EnhancedStorageManager.js"></script>
-<script src="src/repositories/UserRepository.js"></script>
-<script src="src/services/TaskService.js"></script>
-<script src="src/repositories/TaskRepository.js"></script>
-<script src="src/controllers/UserController.js"></script>
-<script src="src/controllers/TaskController.js"></script>
-<script src="src/views/TaskView.js"></script>
-<script src="src/app.js"></script>
-
+    <script src="src/models/User.js"></script>
+    <script src="src/models/Task.js"></script>
+    <script src="src/models/EnhancedTask.js"></script>
+    <script src="src/utils/StorageManager.js"></script>
+    <script src="src/utils/EnhancedStorageManager.js"></script>
+    <script src="src/repositories/UserRepository.js"></script>
+    <script src="src/repositories/TaskRepository.js"></script>
+    <script src="src/controllers/UserController.js"></script>
+    <script src="src/controllers/TaskController.js"></script>
+    <script src="src/views/TaskView.js"></script>
+    <script src="src/app.js"></script>
 </body>
 </html>
